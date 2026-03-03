@@ -1,0 +1,59 @@
+1) Experiment Result:
+There are 6786 sentiment words.
+There are 2000 documents.
+<class 'list'>
+LR Fit 0.59
+logLength:  0.9661
+exclamation:  -0.5434
+noInDoc:  -0.5163
+personalPronounCount:  -0.0178
+negativeCount:  -0.001
+positiveCount:  -0.0004
+
+    |   n   p |
+    |   e   o |
+    |   g   s |
+----+---------+
+neg |<112> 88 |
+pos |  76<124>|
+----+---------+
+(row = reference; col = test)
+
+
+Tag | Prec.  | Recall | F-measure
+----+--------+--------+-----------
+neg | 0.5957 | 0.5600 | 0.5773
+pos | 0.5849 | 0.6200 | 0.6019
+
+The weights of some feature values make sense. For example, the weight of noInDoc is negative, which is consistant with "no" being negative sentiment. 
+But the negative weight of positiveCount seems counterintuitive, but it almost equals zero, too small to be significant. 
+
+b) New feature: lexicalDiversity. The empirical benefit of adding this feature is that it aligns with the expectation that negative reviews tend to use more unique words, or diverse vocabulary than positive reviews. As we can see from the result, it does carry a much greater weight than other features.
+
+Experiment result:
+There are 6786 sentiment words.
+There are 2000 documents.
+<class 'list'>
+LR Fit 0.5925
+lexicalDiversity:  -1.3812
+logLength:  0.7856
+exclamation:  -0.5031
+noInDoc:  -0.4921
+personalPronounCount:  -0.018
+negativeCount:  -0.0007
+positiveCount:  -0.0003
+
+    |   n   p |
+    |   e   o |
+    |   g   s |
+----+---------+
+neg |<118> 63 |
+pos | 100<119>|
+----+---------+
+(row = reference; col = test)
+
+
+Tag | Prec.  | Recall | F-measure
+----+--------+--------+-----------
+neg | 0.5413 | 0.6519 | 0.5915
+pos | 0.6538 | 0.5434 | 0.5935
